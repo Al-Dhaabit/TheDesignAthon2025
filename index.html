@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The DesignAthon Fall 2025 - Top 10 Websites</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f0c29;
+            --bg-gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            --card-bg: #1e1b4b;
+            /* Solid color instead of blur for performance */
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #ffffff;
+            --text-secondary: #a5b4fc;
+            --accent: #6366f1;
+
+            /* Medal Colors */
+            --gold: #fbbf24;
+            --silver: #94a3b8;
+            --bronze: #b45309;
+        }
+
+        body {
+            font-family: "Outfit", sans-serif;
+            background: var(--bg-color);
+            /* Fallback */
+            background-image: var(--bg-gradient);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            /* Removed background-attachment: fixed for performance */
+        }
+
+        header {
+            text-align: center;
+            padding: 4rem 1rem 2rem;
+            position: relative;
+        }
+
+        .logo {
+            width: 220px;
+            /* Increased size */
+            height: auto;
+            margin-bottom: 1rem;
+            /* Removed drop-shadow for performance */
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(to right, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+            font-weight: 300;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 2rem;
+            padding-bottom: 6rem;
+        }
+
+        /* Section Headers */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin: 3rem 0 2rem;
+            color: var(--text-primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.9;
+        }
+
+        /* Podium Layout */
+        .podium {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .podium-spot {
+            display: flex;
+            flex-direction: column;
+            width: 300px;
+        }
+
+        /* Order for mobile/flex wrapping: 2, 1, 3 visually */
+        .podium-spot:nth-child(1) {
+            order: 2;
+        }
+
+        /* Rank 1 */
+        .podium-spot:nth-child(2) {
+            order: 1;
+        }
+
+        /* Rank 2 */
+        .podium-spot:nth-child(3) {
+            order: 3;
+        }
+
+        /* Rank 3 */
+
+        /* Rank 1 Styling */
+        .podium-spot.gold {
+            width: 340px;
+            z-index: 10;
+            transform: translateY(-20px);
+        }
+
+        .podium-spot.gold .card {
+            border: 2px solid var(--gold);
+            box-shadow: 0 0 30px rgba(251, 191, 36, 0.2);
+        }
+
+        .podium-spot.gold .rank {
+            background: var(--gold);
+            color: #000;
+        }
+
+        /* Rank 2 Styling */
+        .podium-spot.silver .card {
+            border: 2px solid var(--silver);
+        }
+
+        .podium-spot.silver .rank {
+            background: var(--silver);
+            color: #000;
+        }
+
+        /* Rank 3 Styling */
+        .podium-spot.bronze .card {
+            border: 2px solid var(--bronze);
+        }
+
+        .podium-spot.bronze .rank {
+            background: var(--bronze);
+            color: #fff;
+        }
+
+        /* Grid for the rest */
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .grid .card {
+            flex: 1 1 300px;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        /* Common Card Styles */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            overflow: hidden;
+            /* Removed backdrop-filter for performance */
+            transition: transform 0.2s ease;
+            /* Removed box-shadow transition for perf */
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            height: 100%;
+            will-change: transform;
+            /* Hint for browser */
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            /* Removed large box-shadow on hover for performance */
+            border-color: var(--text-secondary);
+        }
+
+        .preview-container {
+            width: 100%;
+            aspect-ratio: 16/10;
+            background: #111;
+            overflow: hidden;
+            position: relative;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .preview-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            /* Removed hover scale transform for performance if it was causing chop */
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .preview-container img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 1.25rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .rank {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: var(--accent);
+            /* Solid color for better visibility */
+            padding: 0.5rem 1rem;
+            border-bottom-right-radius: 16px;
+            font-size: 1.2rem;
+            /* Larger text */
+            color: #fff;
+            font-weight: 800;
+            z-index: 10;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            margin: 0.5rem 0 1rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        a.visit {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            text-decoration: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 80%;
+            margin-top: auto;
+        }
+
+        a.visit:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        @media (max-width: 900px) {
+            .podium {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .podium-spot {
+                width: 100%;
+                max-width: 400px;
+                order: unset !important;
+                /* Reset order for mobile stack */
+            }
+
+            .podium-spot.gold {
+                transform: none;
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--card-border);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <img src="assets/logo.png" alt="Club Logo" class="logo">
+        <h1>The DesignAthon</h1>
+        <p>Fall 2025 — Top 10 Web Design Submissions</p>
+    </header>
+
+    <main>
+        <h2 class="section-title">The Podium</h2>
+
+        <!-- Podium Section (Top 3) -->
+        <div class="podium">
+
+            <!-- Rank 1 (Gold) - Visually Center -->
+            <div class="podium-spot gold">
+                <div class="card">
+                    <div class="rank">#1</div>
+                    <div class="preview-container">
+                        <img src="https://image.thum.io/get/width/600/crop/800/https://mira-m-ismail.github.io/SpaceLullaby/space-lullaby.html"
+                            alt="Preview of Mira's site" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <h2>Mira Mohd. Ismail</h2>
+                        <a href="https://mira-m-ismail.github.io/SpaceLullaby/space-lullaby.html" class="visit"
+                            target="_blank">Visit Website</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rank 2 (Silver) - Visually Left -->
+            <div class="podium-spot silver">
+                <div class="card">
+                    <div class="rank">#2</div>
+                    <div class="preview-container">
+                        <img src="https://image.thum.io/get/width/600/crop/800/https://me.arhb.net/GroupBTribute/index.html"
+                            alt="Preview of Muhammad's site" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <h2>Muhammad Arsalan Habib</h2>
+                        <a href="https://me.arhb.net/GroupBTribute/index.html" class="visit" target="_blank">Visit
+                            Website</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rank 3 (Bronze) - Visually Right -->
+            <div class="podium-spot bronze">
+                <div class="card">
+                    <div class="rank">#3</div>
+                    <div class="preview-container">
+                        <img src="https://image.thum.io/get/width/600/crop/800/https://fazsyed.github.io/DesignAthon/"
+                            alt="Preview of Fazilah's site" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <h2>Fazilah Syed</h2>
+                        <a href="https://fazsyed.github.io/DesignAthon/" class="visit" target="_blank">Visit Website</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <h2 class="section-title">Finalists</h2>
+
+        <!-- Grid Section (Rest) -->
+        <div class="grid">
+
+            <!-- Card 4 -->
+            <div class="card">
+                <div class="rank">#4</div>
+                <div class="preview-container">
+                    <img src="assets/heer_preview.png" alt="Preview of Heer's site" loading="lazy">
+                </div>
+                <div class="card-content">
+                    <h2>Heer Ravi Kewlani</h2>
+                    <a href="https://show-cell-65331087.figma.site/" class="visit" target="_blank">Visit Website</a>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="card">
+                <div class="rank">#5</div>
+                <div class="preview-container">
+                    <img src="https://image.thum.io/get/width/600/crop/800/https://astraestudios.gautambinu.me/"
+                        alt="Preview of Gautam's site" loading="lazy">
+                </div>
+                <div class="card-content">
+                    <h2>Gautam Binu</h2>
+                    <a href="https://astraestudios.gautambinu.me/" class="visit" target="_blank">Visit Website</a>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="card">
+                <div class="rank">#6</div>
+                <div class="preview-container">
+                    <img src="https://image.thum.io/get/width/600/crop/800/https://rsmsixpoint1.wixstudio.com/vibe67"
+                        alt="Preview of Rashed's site" loading="lazy">
+                </div>
+                <div class="card-content">
+                    <h2>Rashed Saeed Almansoori</h2>
+                    <a href="https://rsmsixpoint1.wixstudio.com/vibe67" class="visit" target="_blank">Visit Website</a>
+                </div>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="card">
+                <div class="rank">#7</div>
+                <div class="preview-container">
+                    <img src="https://image.thum.io/get/width/600/crop/800/https://projectworldcrisis-s71u.vercel.app/"
+                        alt="Preview of Asim's site" loading="lazy">
+                </div>
+                <div class="card-content">
+                    <h2>Asim Mairaj</h2>
+                    <a href="https://projectworldcrisis-s71u.vercel.app/" class="visit" target="_blank">Visit
+                        Website</a>
+                </div>
+            </div>
+
+            <!-- Card 8 -->
+            <div class="card">
+                <div class="rank">#8</div>
+                <div class="preview-container">
+                    <img src="https://image.thum.io/get/width/600/crop/800/https://srivignan123.github.io/DesignathonSubmission/"
+                        alt="Preview of Srivignan's site" loading="lazy">
+                </div>
+                <div class="card-content">
+                    <h2>Srivignan Saravanan</h2>
+                    <a href="https://srivignan123.github.io/DesignathonSubmission/" class="visit" target="_blank">Visit
+                        Website</a>
+                </div>
+            </div>
+
+            <!-- Card 9 -->
+            <div class="card">
+                <div class="rank">#9</div>
+                <div class="preview-container">
+                    <img src="https://image.thum.io/get/width/600/crop/800/https://hypercreeper.github.io/Chefly/"
+                        alt="Preview of Mohamad's site" loading="lazy">
+                </div>
+                <div class="card-content">
+                    <h2>Mohamad Moukayed</h2>
+                    <a href="https://hypercreeper.github.io/Chefly/" class="visit" target="_blank">Visit Website</a>
+                </div>
+            </div>
+
+            <!-- Card 10 -->
+            <div class="card">
+                <div class="rank">#10</div>
+                <div class="preview-container">
+                    <img src="https://image.thum.io/get/width/600/crop/800/https://yazan-kastali.github.io/EcoHero-Tracker/"
+                        alt="Preview of Yazan's site" loading="lazy">
+                </div>
+                <div class="card-content">
+                    <h2>Yazan Kastali</h2>
+                    <a href="https://yazan-kastali.github.io/EcoHero-Tracker/" class="visit" target="_blank">Visit
+                        Website</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Made by <a href="https://linkedin.com/in/khaledmiari" target="_blank">Khaled Miari</a> — President of the
+            Graphic Design Club</p>
+    </footer>
+</body>
+
+</html>
